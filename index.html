@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auto Check Kenya</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; font-family:'Montserrat', sans-serif; background:#f5f7fa; color:#333; overflow-x:hidden; }
+  header { background:#0d1b2a; color:white; padding:20px; text-align:center; }
+  header h1 { margin:0; font-weight:700; font-size:2rem; }
+  header p { margin:5px 0 0 0; font-weight:400; }
+  .hero { position:relative; height:90vh; background:url('https://images.unsplash.com/photo-1616627986960-1f3a5e6a1c4f?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat; display:flex; justify-content:center; align-items:center; color:white; text-align:center; }
+  .hero::after { content:''; position:absolute; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.5); }
+  .hero-content { position:relative; z-index:1; background:rgba(255,255,255,0.95); padding:40px; border-radius:16px; box-shadow:0 10px 25px rgba(0,0,0,0.2); max-width:500px; width:90%; }
+  .hero-content h2 { margin:0 0 20px 0; font-size:1.8rem; color:#0d1b2a; }
+  .hero-content input { width:100%; padding:12px 15px; margin:10px 0; border-radius:8px; border:1px solid #ccc; font-size:1rem; }
+  .hero-content button { width:100%; padding:14px; margin-top:10px; border:none; border-radius:8px; background:#25D366; color:white; font-size:1rem; font-weight:600; cursor:pointer; transition:transform 0.2s; display:flex; align-items:center; justify-content:center; }
+  .hero-content button:hover { transform:scale(1.05); }
+  .hero-content button img { width:22px; margin-right:8px; }
+  .features { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; padding:60px 20px; text-align:center; }
+  .card { background:white; padding:25px; border-radius:12px; box-shadow:0 6px 15px rgba(0,0,0,0.1); transition: transform 0.3s, box-shadow 0.3s; }
+  .card:hover { transform:translateY(-8px); box-shadow:0 10px 20px rgba(0,0,0,0.15); }
+  .card img { width:50px; margin-bottom:15px; }
+  .fraud-section { background:#0d1b2a; color:white; padding:60px 20px; text-align:center; }
+  .fraud-section h2 { font-size:2rem; margin-bottom:30px; }
+  .risk-meters { display:flex; justify-content:center; gap:20px; flex-wrap:wrap; }
+  .risk-meter { padding:20px; border-radius:12px; width:120px; font-weight:600; transition:transform 0.2s; cursor:default; }
+  .risk-meter:hover { transform:translateY(-5px); }
+  .risk-green { background-color:#2ecc71; color:white; }
+  .risk-yellow { background-color:#f1c40f; color:#333; }
+  .risk-red { background-color:#e74c3c; color:white; }
+  footer { text-align:center; padding:20px; background:#0d1b2a; color:white; }
+  footer a { color:#25D366; text-decoration:none; font-weight:600; }
+  @media(max-width:500px){ .hero-content h2{font-size:1.5rem;} }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Auto Check Kenya</h1>
+  <p>Know your car before you buy</p>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Stop Buying Problem Cars</h2>
+    <input type="text" placeholder="Your Name" id="nameInput" />
+    <input type="text" placeholder="VIN or Plate" id="vinInput" />
+    <input type="text" placeholder="Your WhatsApp (Optional)" id="userWhatsapp" />
+    <button onclick="checkCar()">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp Icon" />Check Vehicle
+    </button>
+  </div>
+</section>
+
+<section class="features">
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/50/000000/identity-verification.png" />
+    <h3>Ownership Check</h3>
+    <p>Verify vehicle ownership details</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/50/000000/car-crash.png" />
+    <h3>Accident History</h3>
+    <p>Find hidden damage records</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/50/000000/speedometer.png" />
+    <h3>Mileage Check</h3>
+    <p>Detect tampered odometers</p>
+  </div>
+  <div class="card">
+    <img src="https://img.icons8.com/ios-filled/50/000000/import.png" />
+    <h3>Import History</h3>
+    <p>Track origin and auction data</p>
+  </div>
+</section>
+
+<section class="fraud-section">
+  <h2>Fraud Risk Levels</h2>
+  <div class="risk-meters">
+    <div class="risk-meter risk-green">Low Risk</div>
+    <div class="risk-meter risk-yellow">Moderate Risk</div>
+    <div class="risk-meter risk-red">High Risk</div>
+  </div>
+  <p style="margin-top:20px;">We detect hidden damage, mileage tampering, and stolen vehicles.</p>
+</section>
+
+<footer>
+  <p>© 2026 Auto Check Kenya</p>
+  <p>Contact us on WhatsApp: <a href="https://wa.me/254768249745" target="_blank">254768249745</a></p>
+</footer>
+
+<script>
+function checkCar(){
+  var vin = document.getElementById('vinInput').value.trim();
+  var name = document.getElementById('nameInput').value.trim();
+  var whatsapp = document.getElementById('userWhatsapp').value.trim();
+
+  if(!vin){ alert("Please enter VIN or Plate"); return; }
+
+  fetch("https://script.google.com/macros/s/AKfycbwszZoW4ZwNOXVzvzbZkjvIHCFQGTNl62qp47eltxZsyo0LSj0H50qe3ncpCBisG5DaRg/exec", {
+    method:"POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ vin: vin, name: name, whatsapp: whatsapp })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if(data.result === "success"){
+      window.open("https://wa.me/254768249745?text=" + encodeURIComponent("Hello, I want to check this vehicle: " + vin), "_blank");
+    } else {
+      alert("Error: " + data.message);
+    }
+  })
+  .catch(err => { alert("Error submitting request."); console.error(err); });
+}
+</script>
+
+</body>
+</html>
